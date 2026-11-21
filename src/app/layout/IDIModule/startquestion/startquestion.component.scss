@@ -138,12 +138,12 @@ label {
 }
 
 .responsive {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
+  // display: block;
+  width: 300px;
+  height: 200px;
+  // max-width: 100%;
   object-fit: contain;
-  padding-left: 0;
+  // padding-left: 0;
   cursor: pointer;
 }
 

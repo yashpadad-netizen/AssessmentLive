@@ -95,6 +95,7 @@ export class StartquestionComponent implements OnInit {
 
       if (this.cq == null) {
         this.service.GetExamnew(this.coursename, this.language, this.UserId).subscribe((data: any) => {
+console.log(data);
 
           this.questions = data;
 
@@ -126,7 +127,8 @@ export class StartquestionComponent implements OnInit {
     else {
       if (this.cq == null) {
         this.service.GetReExam(this.coursename, this.language, this.UserId, this.routesetid).subscribe((data: any) => {
-
+          console.log(data);
+          
           this.questions = data;
           localStorage.removeItem("qdata")
           localStorage.setItem("qdata", JSON.stringify(data));
