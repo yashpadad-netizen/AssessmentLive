@@ -121,6 +121,10 @@ export class StartexamComponent implements OnInit {
     { name: "Digital Literacy for Employment Baseline 2026-27", totmarks: 30 },
     { name: "Digital Literacy for Employment Endline 2026-27", totmarks: 30 },
 
+    //awareness
+    { name: "Digital and Financial Literacy Awareness Baseline", totmarks: 10 },
+    { name: "Digital and Financial Literacy Awareness Endline", totmarks: 10 },
+
   ];
   FinalGrade;
   username
