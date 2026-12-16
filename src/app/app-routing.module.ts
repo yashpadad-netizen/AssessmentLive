@@ -19,6 +19,7 @@ const routes: Routes = [
   { path: 'DownloadCertificate/:id/:id1', loadChildren: () => import('./CertificateDownload/studentcertificate/studentcertificate.module').then(m => m.StudentcertificateModule) },
   { path: 'CertificateSearch', loadChildren: () => import('./CertificateDownload/certificatesearch/certificatesearch.module').then(m => m.CertificatesearchModule) },
   { path: 'TeacherWorkshopFeedback', loadChildren: () => import('./layout/Teacher Workshop/teacherworkshopfeedback/teacherworkshopfeedback.module').then(m => m.TeacherworkshopfeedbackModule) },
+  { path: 'ParentsOrientationSession/:id', loadChildren: () => import('./layout/parentsorientationsession/parentsorientationsession.module').then(m => m.ParentsorientationsessionModule) },
 
 ];
 

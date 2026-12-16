@@ -144,6 +144,9 @@ export class CalpifService {
   YouthsRegistrationSkilling(data: any) {
     return this.http.post(environment.apiUrl + "DSAssessment/" + "YouthsRegistrationSkilling", data);
   }
+  InsertParentFeedback(data: any) {
+    return this.http.post(environment.apiUrl + "DSAssessment/" + "InsertParentFeedback", data);
+  }
   InsertHappinessTeacherFeedback(userid: any, data: any) {
     return this.http.post(environment.apiUrl + "DSAssessment/" + "InsertHappinessTeacherFeedback/" + userid, data);
   }

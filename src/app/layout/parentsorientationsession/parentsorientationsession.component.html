@@ -1,0 +1,216 @@
+<section class="registration-section">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-xl-8 col-lg-10">
+                <div class="card shadow-lg border-0">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h4 class="mb-0 text-center text-md-start">{{ t.title }}</h4>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <!-- Language Switcher Bar (Below Header, Above Parent & Student Details) -->
+                        <div
+                            class="language-bar d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 p-3 rounded">
+                            <span class="language-label fw-medium">
+                                <i class="bi bi-translate me-1"></i> {{ t.languageLabel }}
+                            </span>
+                            <div class="btn-group language-switcher" role="group" [attr.aria-label]="t.languageLabel">
+                                <button type="button" class="btn btn-sm lang-btn" [class.active]="currentLang === 'en'"
+                                    (click)="switchLanguage('en')">
+                                    English
+                                </button>
+                                <button type="button" class="btn btn-sm lang-btn" [class.active]="currentLang === 'mr'"
+                                    (click)="switchLanguage('mr')">
+                                    मराठी
+                                </button>
+                                <button type="button" class="btn btn-sm lang-btn" [class.active]="currentLang === 'hi'"
+                                    (click)="switchLanguage('hi')">
+                                    हिंदी
+                                </button>
+                            </div>
+                        </div>
+
+                        <form [formGroup]="feedbackForm" (ngSubmit)="submitForm()">
+                            <h5 class="section-title">{{ t.sectionTitle }}</h5>
+
+                            <div class="row mb-3">
+                                <div class="col-md-8 mb-3 mb-md-0">
+                                    <label class="form-label">{{ t.parentName }} <span class="required">*</span></label>
+                                    <input type="text" class="form-control" [placeholder]="t.parentName"
+                                        formControlName="parentName" />
+                                    <div class="text-danger mt-1" *ngIf="f.parentName.touched && f.parentName.errors">
+                                        {{ t.requiredMsg }}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">{{ t.mobileNo }} <span class="required">*</span></label>
+                                    <input type="text" class="form-control" [placeholder]="t.mobileNo"
+                                        formControlName="mobileno" maxlength="10" />
+                                    <div class="text-danger mt-1" *ngIf="f.mobileno.touched && f.mobileno.errors">
+                                        {{ t.mobileInvalidMsg }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-8 mb-3 mb-md-0">
+                                    <label class="form-label">{{ t.studentName }} <span
+                                            class="required">*</span></label>
+                                    <input type="text" class="form-control" [placeholder]="t.studentName"
+                                        formControlName="studentName" />
+                                    <div class="text-danger mt-1" *ngIf="f.studentName.touched && f.studentName.errors">
+                                        {{ t.requiredMsg }}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">{{ t.grade }} <span class="required">*</span></label>
+                                    <input type="text" class="form-control" [placeholder]="t.grade"
+                                        formControlName="grade" />
+                                    <div class="text-danger mt-1" *ngIf="f.grade.touched && f.grade.errors">
+                                        {{ t.requiredMsg }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-4 mb-3 mb-md-0">
+                                    <label class="form-label">{{ t.location }} <span class="required">*</span></label>
+                                    <input type="text" class="form-control" [placeholder]="t.location"
+                                        formControlName="location" />
+                                    <div class="text-danger mt-1" *ngIf="f.location.touched && f.location.errors">
+                                        {{ t.requiredMsg }}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-8">
+                                    <label class="form-label">{{ t.centerName }} <span class="required">*</span></label>
+                                    <input type="text" class="form-control" [placeholder]="t.centerName"
+                                        formControlName="centerName" readonly />
+                                    <div class="text-danger mt-1" *ngIf="f.centerName.touched && f.centerName.errors">
+                                        {{ t.requiredMsg }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- School Name Dropdown right after Center Name -->
+                            <div class="row mb-4">
+                                <div class="col-8">
+                                    <label class="form-label">{{ t.schoolName }} <span class="required">*</span></label>
+                                    <select class="form-control" formControlName="schoolName">
+                                        <option value="" disabled>{{ t.selectSchoolPlaceholder }}</option>
+                                        <option *ngFor="let school of schoolList" [value]="school.value">
+                                            {{ school.label }}
+                                        </option>
+                                    </select>
+                                    <div class="text-danger mt-1" *ngIf="f.schoolName.touched && f.schoolName.errors">
+                                        {{ t.requiredMsg }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h5 class="section-title">{{ t.questionsTitle }}</h5>
+
+                            <div class="question-block mb-3 p-3 rounded">
+                                <label class="form-label d-block">{{ t.q1 }} <span class="required">*</span></label>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="radio" id="q1Yes" formControlName="q1Aware"
+                                        [value]="true" />
+                                    <label class="form-check-label" for="q1Yes">{{ t.q1Yes }}</label>
+                                </div>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="radio" id="q1No" formControlName="q1Aware"
+                                        [value]="false" />
+                                    <label class="form-check-label" for="q1No">{{ t.q1No }}</label>
+                                </div>
+                                <div class="text-danger mt-1" *ngIf="f.q1Aware.touched && f.q1Aware.errors">
+                                    {{ t.requiredMsg }}
+                                </div>
+                            </div>
+
+                            <div class="question-block mb-3 p-3 rounded">
+                                <label class="form-label d-block">{{ t.q2 }} <span class="required">*</span></label>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="radio" id="q2Yes" formControlName="q2Purpose"
+                                        [value]="true" />
+                                    <label class="form-check-label" for="q2Yes">{{ t.yes }}</label>
+                                </div>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="radio" id="q2No" formControlName="q2Purpose"
+                                        [value]="false" />
+                                    <label class="form-check-label" for="q2No">{{ t.no }}</label>
+                                </div>
+                                <div class="text-danger mt-1" *ngIf="f.q2Purpose.touched && f.q2Purpose.errors">
+                                    {{ t.requiredMsg }}
+                                </div>
+                            </div>
+
+                            <div class="question-block mb-3 p-3 rounded">
+                                <label class="form-label d-block">{{ t.q3 }} <span class="required">*</span></label>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="radio" id="q3Yes" formControlName="q3Content"
+                                        [value]="true" />
+                                    <label class="form-check-label" for="q3Yes">{{ t.yes }}</label>
+                                </div>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="radio" id="q3No" formControlName="q3Content"
+                                        [value]="false" />
+                                    <label class="form-check-label" for="q3No">{{ t.no }}</label>
+                                </div>
+                                <div class="text-danger mt-1" *ngIf="f.q3Content.touched && f.q3Content.errors">
+                                    {{ t.requiredMsg }}
+                                </div>
+                            </div>
+
+                            <div class="question-block mb-3 p-3 rounded">
+                                <label class="form-label d-block">{{ t.q4 }} <span class="required">*</span></label>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="radio" id="q4Yes" formControlName="q4Useful"
+                                        [value]="true" />
+                                    <label class="form-check-label" for="q4Yes">{{ t.yes }}</label>
+                                </div>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="radio" id="q4No" formControlName="q4Useful"
+                                        [value]="false" />
+                                    <label class="form-check-label" for="q4No">{{ t.no }}</label>
+                                </div>
+                                <div class="text-danger mt-1" *ngIf="f.q4Useful.touched && f.q4Useful.errors">
+                                    {{ t.requiredMsg }}
+                                </div>
+                            </div>
+
+                            <div class="question-block mb-4 p-3 rounded">
+                                <label class="form-label d-block">{{ t.q5 }} <span class="required">*</span></label>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="radio" id="q5Yes" formControlName="q5UseApp"
+                                        [value]="true" />
+                                    <label class="form-check-label" for="q5Yes">{{ t.yes }}</label>
+                                </div>
+                                <div class="form-check form-check-inline mt-1">
+                                    <input class="form-check-input" type="radio" id="q5No" formControlName="q5UseApp"
+                                        [value]="false" />
+                                    <label class="form-check-label" for="q5No">{{ t.no }}</label>
+                                </div>
+                                <div class="text-danger mt-1" *ngIf="f.q5UseApp.touched && f.q5UseApp.errors">
+                                    {{ t.requiredMsg }}
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <button class="btn btn-primary px-5" type="submit"
+                                    [disabled]="feedbackForm.invalid || isSubmitting">
+                                    {{ isSubmitting ? t.submitting : t.submit }}
+                                </button>
+                            </div>
+
+                            <div class="alert alert-success mt-4 mb-0 text-center" *ngIf="submitted">
+                                {{ t.submittedMessage }}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
