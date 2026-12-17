@@ -78,7 +78,7 @@
                                 <div class="col-md-4 mb-3 mb-md-0">
                                     <label class="form-label">{{ t.location }} <span class="required">*</span></label>
                                     <input type="text" class="form-control" [placeholder]="t.location"
-                                        formControlName="location" />
+                                        formControlName="location" readonly />
                                     <div class="text-danger mt-1" *ngIf="f.location.touched && f.location.errors">
                                         {{ t.requiredMsg }}
                                     </div>

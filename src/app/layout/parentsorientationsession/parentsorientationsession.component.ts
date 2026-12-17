@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { CalpifService } from 'src/app/shared/services/calpif.service';
@@ -39,7 +39,7 @@ interface FeedbackLabels {
   templateUrl: './parentsorientationsession.component.html',
   styleUrls: ['./parentsorientationsession.component.scss']
 })
-export class ParentsorientationsessionComponent implements OnInit {
+export class ParentsorientationsessionComponent implements OnInit, OnDestroy {
   feedbackForm!: FormGroup;
   isSubmitting = false;
   submitted = false;
@@ -49,6 +49,9 @@ export class ParentsorientationsessionComponent implements OnInit {
   statusMessage = '';
   isDuplicate = false;
   errorMessage = '';
+
+  private messageTimeoutId: ReturnType<typeof setTimeout> | null = null;
+  private readonly messageDurationMs = 5000; // 5 seconds
 
   readonly translations: Record<Language, FeedbackLabels> = {
     en: {
@@ -167,12 +170,22 @@ export class ParentsorientationsessionComponent implements OnInit {
       });
     });
 
+    this.service.FillDropDown('Center', 'city', 'city', `where centid = '${this.centerId}'`).subscribe((res: any) => {
+      this.feedbackForm.patchValue({
+        location: res?.[0]?.column1 || ''
+      });
+    });
+
     this.service.FillDropDown('School', 'schoolname', 'schoolid', `where centid = '${this.centerId}'`).subscribe((res: any) => {
       this.schoolList = (res || []).map((item: any) => ({
         label: item.column1,
         value: item.column2
       }));
     });
+  }
+
+  ngOnDestroy(): void {
+    this.clearMessageTimer();
   }
 
   get f() {
@@ -193,6 +206,32 @@ export class ParentsorientationsessionComponent implements OnInit {
     return null;
   }
 
+  private clearMessageTimer(): void {
+    if (this.messageTimeoutId !== null) {
+      clearTimeout(this.messageTimeoutId);
+      this.messageTimeoutId = null;
+    }
+  }
+
+  private resetFeedbackMessages(): void {
+    this.clearMessageTimer();
+    this.submitted = false;
+    this.isDuplicate = false;
+    this.statusMessage = '';
+    this.errorMessage = '';
+  }
+
+  private scheduleMessageClear(delayMs: number = this.messageDurationMs): void {
+    this.clearMessageTimer();
+    this.messageTimeoutId = setTimeout(() => {
+      this.submitted = false;
+      this.isDuplicate = false;
+      this.statusMessage = '';
+      this.errorMessage = '';
+      this.messageTimeoutId = null;
+    }, delayMs);
+  }
+
   submitForm(): void {
     if (this.feedbackForm.invalid || this.isSubmitting) {
       this.feedbackForm.markAllAsTouched();
@@ -200,10 +239,7 @@ export class ParentsorientationsessionComponent implements OnInit {
     }
 
     this.isSubmitting = true;
-    this.submitted = false;
-    this.isDuplicate = false;
-    this.statusMessage = '';
-    this.errorMessage = '';
+    this.resetFeedbackMessages();
 
     const raw = this.feedbackForm.getRawValue();
     const selectedSchool = this.schoolList.find(s => s.value === raw.schoolName);
@@ -257,15 +293,19 @@ export class ParentsorientationsessionComponent implements OnInit {
           this.submitted = true;
           this.statusMessage = msg || this.t.submittedMessage;
           this.feedbackForm.reset({
+            location: raw.location,
             centerName: raw.centerName,
             schoolName: ''
           });
         }
+
+        this.scheduleMessageClear();
       },
       error: (err) => {
         console.error('InsertParentFeedback error:', err);
         this.isSubmitting = false;
         this.errorMessage = 'Unable to submit feedback. Please try again.';
+        this.scheduleMessageClear();
       }
     });
   }
