@@ -58,8 +58,9 @@ export class MobilizeregistrationComponent implements OnInit {
       Address: ['', Validators.required],
       PinCode: ['', [Validators.required, Validators.pattern(/^[1-9][0-9]{5}$/)]],
       Gender: ['', Validators.required],
-      JobInterested: ['', Validators.required],
       NumberOfFamily: ['', Validators.required],
+      FamilyIncome: ['', [Validators.required, Validators.pattern('^[0-9]+$')]],
+      JobInterested: ['', Validators.required],
       // Model: ['', Validators.required],
       YouKnow: ['', Validators.required],
       Email: [''],
@@ -282,6 +283,12 @@ export class MobilizeregistrationComponent implements OnInit {
   onlyNumbersAadhar(event: any): void {
     event.target.value = event.target.value.replace(/[^0-9]/g, '');
     this.registrationForm.get('AadhaarNumber')?.setValue(event.target.value, { emitEvent: false });
+  }
+
+  onlyNumbersIncome(event: any): void {
+    const cleaned = event.target.value.replace(/[^0-9]/g, '');
+    event.target.value = cleaned;
+    this.registrationForm.get('FamilyIncome')?.setValue(cleaned, { emitEvent: false });
   }
 
   get f() {

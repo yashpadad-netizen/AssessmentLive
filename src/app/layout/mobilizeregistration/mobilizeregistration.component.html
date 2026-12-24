@@ -165,7 +165,7 @@
                             </div>
 
                             <div class="row mb-4">
-                                <div class="col-md-6 mb-4 mb-md-0 mb-lg-0">
+                                <div class="col-md-4 mb-4 mb-md-0 mb-lg-0">
                                     <label>No. of Family Members<span class="required"> *</span></label>
                                     <select class="form-control" formControlName="NumberOfFamily">
                                         <option value="">Select</option>
@@ -185,7 +185,23 @@
                                         No. of Family Members is required
                                     </div>
                                 </div>
-                                <div class="col-md-6 mb-4 mb-md-0 mb-lg-0">
+
+                                <div class="col-md-4 mb-4 mb-md-0 mb-lg-0">
+                                    <label>Family Income <span class="required">*</span></label>
+                                    <input type="text" inputmode="numeric" class="form-control"
+                                        placeholder="Enter Family Income" formControlName="FamilyIncome"
+                                        (input)="onlyNumbersIncome($event)">
+                                    <div class="text-danger"
+                                        *ngIf="f.FamilyIncome.touched && f.FamilyIncome.errors?.['required']">
+                                        Family Income is required
+                                    </div>
+                                    <div class="text-danger"
+                                        *ngIf="f.FamilyIncome.touched && f.FamilyIncome.errors?.['pattern']">
+                                        Enter a valid numeric income
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4 mb-4 mb-md-0 mb-lg-0">
                                     <label>Job Interested <span class="required">*</span></label>
                                     <select class="form-control" formControlName="JobInterested">
                                         <option value="">Select</option>
@@ -197,17 +213,6 @@
                                         Job Interested is required
                                     </div>
                                 </div>
-                                <!-- <div class="col-md-4">
-                                    <label>Model <span class="required">*</span></label>
-                                    <select class="form-control" formControlName="Model">
-                                        <option value="">Select</option>
-                                        <option value="Workshop">Workshop</option>
-                                        <option value="PBL">PBL</option>
-                                    </select>
-                                    <div class="text-danger" *ngIf="f.Model.touched && f.Model.errors?.['required']">
-                                        Model is required
-                                    </div>
-                                </div> -->
                             </div>
 
                             <div class="row mb-4">
