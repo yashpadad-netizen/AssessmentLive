@@ -51,7 +51,7 @@ export class MobilizeregistrationComponent implements OnInit {
       City: ['', Validators.required],
       StudentName: ['', Validators.required],
       MobileNo: ['', [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
-      AadhaarNumber: ['', [Validators.required, Validators.pattern('^[0-9]{12}$')]],
+      AadhaarNumber: ['', [Validators.pattern('^[0-9]{12}$')]],
       DOB: ['', Validators.required],
       Age: [{ value: '', disabled: true }],
       Qualification: ['', Validators.required],
